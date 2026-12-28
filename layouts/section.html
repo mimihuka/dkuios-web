@@ -1,0 +1,17 @@
+{{ define "main" }}
+<section class="section-page">
+  <header class="article-head">
+    <p class="kicker">{{ i18n "archive_kicker" }}</p>
+    <h1 class="display-sm">{{ i18n "archive_title" | safeHTML }}</h1>
+    <p class="lead">{{ i18n "archive_lead" }}</p>
+  </header>
+  {{ range .Pages.GroupByDate "2006" }}
+  <div class="year-group">
+    <h2 class="year">{{ if eq .Key "0001" }}{{ i18n "more" }}{{ else }}{{ .Key }}{{ end }}</h2>
+    <div class="event-grid">
+      {{ range .Pages }}{{ partial "event-card.html" . }}{{ end }}
+    </div>
+  </div>
+  {{ end }}
+</section>
+{{ end }}

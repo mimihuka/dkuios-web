@@ -1,0 +1,113 @@
+{{ define "main" }}
+{{- $events := site.GetPage "/events" -}}
+{{- $join := site.GetPage "/join" -}}
+{{- $about := site.GetPage "/about" -}}
+{{- $lang := site.Language.Lang -}}
+
+<canvas class="scene3d" data-scene3d aria-hidden="true"></canvas>
+<div class="ribbon-tags" data-ribbon-tags aria-hidden="true">
+  <a href="#about" tabindex="-1">{{ i18n "label_story" }} →</a>
+  <a href="#projects" tabindex="-1">{{ i18n "label_projects" }} →</a>
+  <a href="{{ $events.RelPermalink }}" tabindex="-1">{{ i18n "label_archive" }} →</a>
+  <a href="#people" tabindex="-1">{{ i18n "label_people" }} →</a>
+</div>
+
+<section class="hero" id="top" data-hero>
+  <div class="hero-copy">
+    <h1 class="display" aria-label="Unfold your passion."><span class="line"><span>Unfold</span></span><span class="line"><span>your</span></span><span class="line"><span>passion<i>.</i></span></span></h1>
+    <p class="tagline">{{ i18n "tagline_zh" }}</p>
+  </div>
+  <div class="unfold-bar" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+</section>
+
+<section class="block about" id="about">
+  <div class="block-head reveal">
+    <p class="kicker">{{ i18n "about_kicker" }}</p>
+    <h2 class="display-sm">{{ i18n "about_title" | safeHTML }}</h2>
+  </div>
+  <p class="about-lead reveal">{{ i18n "about_lead" }}</p>
+  <div class="pillars">
+    <article class="pillar reveal"><span class="pillar__glyph" aria-hidden="true">✳</span><h3>iOS</h3><p>{{ i18n "pillar_ios" }}</p></article>
+    <article class="pillar reveal"><span class="pillar__glyph" aria-hidden="true">◌</span><h3>Coding Zone</h3><p>{{ i18n "pillar_cz" }}</p></article>
+    <article class="pillar reveal"><span class="pillar__glyph" aria-hidden="true">↗</span><h3>Workshops</h3><p>{{ i18n "pillar_ws" }}</p></article>
+  </div>
+  <a class="arrow-link reveal" href="{{ $about.RelPermalink }}">{{ i18n "more_about" }} <span aria-hidden="true">→</span></a>
+</section>
+
+<section class="block archive" id="archive">
+  <div class="block-head block-head--split reveal">
+    <div>
+      <p class="kicker">{{ i18n "archive_kicker" }}</p>
+      <h2 class="display-sm">{{ i18n "archive_title" | safeHTML }}</h2>
+    </div>
+    <p>{{ i18n "archive_lead" }}</p>
+  </div>
+  {{- $upcoming := where $events.Pages "Params.start" "!=" nil -}}
+  {{- $next := slice -}}
+  {{- range $upcoming }}{{ if (time .Params.start).After now }}{{ $next = $next | append . }}{{ end }}{{ end -}}
+  {{- if $next }}
+  <p class="kicker kicker--live"><i></i>{{ i18n "upcoming" }}</p>
+  <div class="event-grid">{{ range $next }}{{ partial "event-card.html" . }}{{ end }}</div>
+  {{- end }}
+  <div class="event-grid">
+    {{ range first 3 $events.Pages.ByDate.Reverse }}{{ partial "event-card.html" . }}{{ end }}
+  </div>
+  <a class="arrow-link reveal" href="{{ $events.RelPermalink }}">{{ i18n "all_events" }} <span aria-hidden="true">→</span></a>
+</section>
+
+<section class="block projects" id="projects">
+  <div class="block-head block-head--split reveal">
+    <div>
+      <p class="kicker">{{ i18n "projects_kicker" }}</p>
+      <h2 class="display-sm">{{ i18n "projects_title" | safeHTML }}</h2>
+    </div>
+    <p>{{ i18n "projects_lead" }}</p>
+  </div>
+  <div class="project-grid">
+    {{ range hugo.Data.home.projects }}
+    <article class="project reveal">
+      <div class="project__art project__art--{{ .art }}" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div class="project__body">
+        <p class="meta">{{ .label }}</p>
+        <h3>{{ index .title $lang }}</h3>
+        <p class="project__tag">{{ index .tag $lang }}</p>
+        <p>{{ index .body $lang }}</p>
+        <p class="soon">{{ i18n "projects_soon" }}</p>
+      </div>
+    </article>
+    {{ end }}
+  </div>
+</section>
+
+<section class="block people" id="people">
+  <div class="block-head block-head--split reveal">
+    <div>
+      <p class="kicker">{{ i18n "people_kicker" }}</p>
+      <h2 class="display-sm">{{ i18n "people_title" | safeHTML }}</h2>
+    </div>
+    <p>{{ i18n "people_lead" }}</p>
+  </div>
+  <div class="people-grid">
+    {{ range hugo.Data.home.people }}
+    <article class="person reveal">
+      <span class="person__num">{{ .num }}</span>
+      <p class="meta">{{ .label }}</p>
+      <h3>{{ index .title $lang }}</h3>
+      <p class="person__tag">{{ index .tag $lang }}</p>
+      <p>{{ index .body $lang }}</p>
+    </article>
+    {{ end }}
+  </div>
+</section>
+
+<section class="block join-cta" id="join">
+  <div class="join-card reveal">
+    <h2 class="display-sm">{{ i18n "join_title" | safeHTML }}</h2>
+    <p>{{ i18n "join_lead" }}</p>
+    <div class="join-actions">
+      <a class="pill pill--lg" href="{{ $join.RelPermalink }}">{{ i18n "join_cta" }} <span aria-hidden="true">↗</span></a>
+      <a class="arrow-link" href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a>
+    </div>
+  </div>
+</section>
+{{ end }}

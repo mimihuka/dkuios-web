@@ -1,0 +1,16 @@
+{{- /* ctx: dict "img" resource "w" widths "ratio" "4x3"|"" "anchor" "alt" "sizes" "eager" */ -}}
+{{- $img := .img -}}
+{{- $set := slice -}}
+{{- $last := "" -}}
+{{- range .w -}}
+  {{- $r := "" -}}
+  {{- if $.ratio -}}
+    {{- $h := div (mul . (index $.ratio 1)) (index $.ratio 0) -}}
+    {{- $r = $img.Fill (printf "%dx%d webp q76 %s" . $h ($.anchor | default "Smart")) -}}
+  {{- else -}}
+    {{- $r = $img.Resize (printf "%dx webp q76" .) -}}
+  {{- end -}}
+  {{- $set = $set | append (printf "%s %dw" $r.RelPermalink $r.Width) -}}
+  {{- $last = $r -}}
+{{- end -}}
+<img src="{{ $last.RelPermalink }}" srcset="{{ delimit $set ", " }}" sizes="{{ .sizes | default "100vw" }}" width="{{ $last.Width }}" height="{{ $last.Height }}" alt="{{ .alt }}" {{ if .eager }}fetchpriority="high"{{ else }}loading="lazy"{{ end }} decoding="async">

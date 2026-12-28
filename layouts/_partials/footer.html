@@ -1,0 +1,12 @@
+<footer class="site-footer">
+  <div class="footer-inner">
+    <a class="brand" href="{{ site.Home.RelPermalink }}">{{ partial "logo.html" . }}<span>DKU iOS Club</span></a>
+    <p class="footer-serif">{{ i18n "stay_curious" }}</p>
+    <ul class="footer-contact">
+      <li><span>{{ i18n "email" }}</span> <a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a></li>
+      <li><span>{{ i18n "wechat" }}</span> {{ site.Params.wechat }}</li>
+    </ul>
+    <a class="footer-top" href="#main">{{ i18n "back_top" }} ↑</a>
+    <small>© {{ now.Year }} DKU iOS Club · Duke Kunshan University</small>
+  </div>
+</footer>

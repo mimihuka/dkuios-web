@@ -1,0 +1,34 @@
+baseURL = "https://dkuiosclub.com/"
+title = "DKU iOS Club"
+defaultContentLanguage = "en"
+defaultContentLanguageInSubdir = false
+enableRobotsTXT = true
+disableKinds = ["taxonomy", "term"]
+
+[languages]
+  [languages.en]
+    label = "EN"
+    locale = "en"
+    weight = 1
+  [languages.zh]
+    label = "中文"
+    locale = "zh-CN"
+    weight = 2
+
+[params]
+  email = "iosclub@dukekunshan.edu.cn"
+  wechat = "mmihuk"
+  description = "DKU iOS Club — an offline tech community at Duke Kunshan University."
+
+[markup.goldmark.renderer]
+  unsafe = true
+
+[imaging]
+  [imaging.webp]
+    quality = 78
+  [imaging.jpeg]
+    quality = 80
+  
+
+[minify]
+  minifyOutput = true

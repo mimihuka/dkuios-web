@@ -1,0 +1,25 @@
+{{- $home := site.Home.RelPermalink -}}
+{{- $base := cond .IsHome "" $home -}}
+<header class="site-header" data-header>
+  <a class="brand" href="{{ $home }}" aria-label="DKU iOS Club">{{ partial "logo.html" . }}<span>iOS Club</span></a>
+  <nav class="nav" aria-label="Primary">
+    <a href="{{ $base }}#about">{{ i18n "nav_about" }}</a>
+    <a href="{{ $base }}#projects">{{ i18n "nav_projects" }}</a>
+    <a href="{{ (site.GetPage "/events").RelPermalink }}">{{ i18n "nav_archive" }}</a>
+    <a href="{{ $base }}#people">{{ i18n "nav_people" }}</a>
+  </nav>
+  <div class="header-actions">
+    {{- range .Translations }}
+    <a class="lang" href="{{ .RelPermalink }}" hreflang="{{ .Language.Locale }}" lang="{{ .Language.Locale }}">{{ .Language.Label }}</a>
+    {{- end }}
+    <a class="pill" href="{{ (site.GetPage "/join").RelPermalink }}">{{ i18n "join_club" }} <span aria-hidden="true">↗</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Menu"><span></span><span></span></button>
+  </div>
+</header>
+<nav class="mobile-nav" id="mobile-nav" aria-label="Mobile" hidden>
+  <a href="{{ $base }}#about">{{ i18n "nav_about" }}</a>
+  <a href="{{ $base }}#projects">{{ i18n "nav_projects" }}</a>
+  <a href="{{ (site.GetPage "/events").RelPermalink }}">{{ i18n "nav_archive" }}</a>
+  <a href="{{ $base }}#people">{{ i18n "nav_people" }}</a>
+  <a href="{{ (site.GetPage "/join").RelPermalink }}">{{ i18n "join_club" }} ↗</a>
+</nav>

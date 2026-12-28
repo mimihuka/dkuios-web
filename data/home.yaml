@@ -1,0 +1,37 @@
+projects:
+  - label: "01 / APP DEVELOPMENT"
+    art: focus
+    title: { en: "A little focus. A lot of possibility.", zh: "一点专注，无限可能。" }
+    tag: { en: "Focus · App development", zh: "专注 · 应用开发" }
+    body:
+      en: "Start from a small everyday problem and explore digital experiences with warmth. This space will document our app projects from idea and design to implementation."
+      zh: "从一个日常的小问题开始，探索有温度的数字体验。这里将展示社团的应用开发作品，记录从灵感、设计到实现的过程。"
+  - label: "02 / CREATIVE EXPLORATION"
+    art: orbit
+    title: { en: "Ideas, made tangible.", zh: "让想法变得可触摸。" }
+    tag: { en: "Explore · Interaction design", zh: "探索 · 交互设计" }
+    body:
+      en: "Take code beyond the screen and let design respond to everyday life: interaction experiments, creative coding, and cross-disciplinary collaboration."
+      zh: "让代码走出屏幕，让设计回应生活。这里将展示交互实验、创意编程与跨学科合作。"
+people:
+  - label: DEVELOPMENT
+    num: "01"
+    title: { en: "The makers", zh: "创造者" }
+    tag: { en: "Turning ideas into code", zh: "把想法写进代码" }
+    body:
+      en: "Members who build apps, tools, and the club website."
+      zh: "开发方向的伙伴：制作 App、工具，也维护社团网站。"
+  - label: DESIGN
+    num: "02"
+    title: { en: "The dreamers", zh: "梦想家" }
+    tag: { en: "Giving experiences warmth", zh: "让体验拥有温度" }
+    body:
+      en: "Every sense of taste and unique point of view is part of what we create together."
+      zh: "设计方向的伙伴。每一种审美和独特视角，都是共同创作的一部分。"
+  - label: COMMUNITY
+    num: "03"
+    title: { en: "The connectors", zh: "连接者" }
+    tag: { en: "Bringing curious people together", zh: "让有趣的人相遇" }
+    body:
+      en: "Connect, organize, and share, so that more ideas can happen."
+      zh: "社群与活动方向的伙伴。连接、组织、分享，让更多灵感发生。"
